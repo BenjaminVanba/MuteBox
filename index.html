@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuteBox - Le Silence Intelligent</title>
+    <style>
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0b0c10; /* Fond très sombre */
+            color: #c5c6c7; /* Texte gris clair */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { color: #66fcf1; /* Cyan néon doux */ font-weight: 700; margin-bottom: 1rem; }
+        h1 { font-size: 3.5rem; letter-spacing: -1px; }
+        h2 { font-size: 2rem; text-align: center; margin-bottom: 2rem; }
+        p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 1.5rem auto; }
+        
+        .highlight { color: #45a29e; }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1f2833 0%, #0b0c10 70%);
+            padding: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            color: #45a29e;
+        }
+
+        /* --- VIDEO PLACEHOLDER --- */
+        .video-section {
+            padding: 4rem 0;
+            background-color: #0b0c10;
+        }
+        
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            background-color: #1f2833;
+            border-radius: 12px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(102, 252, 241, 0.1);
+            border: 1px solid #45a29e;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .video-container:hover {
+            transform: scale(1.02);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Simulation bouton play */
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(102, 252, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .play-button::after {
+            content: '';
+            display: block;
+            width: 0; 
+            height: 0; 
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid #66fcf1;
+            margin-left: 5px;
+        }
+
+        .play-button:hover { background-color: rgba(102, 252, 241, 0.2); }
+
+        .video-text {
+            position: absolute;
+            bottom: 20px;
+            color: #fff;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* --- FEATURES --- */
+        .features-section {
+            padding: 4rem 0;
+            background-color: #1f2833;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: #0b0c10;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #66fcf1;
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { font-size: 1.4rem; color: #fff; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #45a29e;
+            border-top: 1px solid #1f2833;
+        }
+
+        /* --- TIMELINE / HOW IT WORKS --- */
+        .how-it-works-section {
+            padding: 4rem 0;
+            background-color: #0b0c10;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .timeline-number {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: linear-gradient(135deg, #66fcf1, #45a29e);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0b0c10;
+        }
+
+        .timeline-content {
+            background: #1f2833;
+            padding: 1.5rem;
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        .timeline-content h3 {
+            color: #66fcf1;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            margin: 0;
+            max-width: none;
+        }
+
+        /* --- TECH SECTION --- */
+        .tech-section {
+            padding: 4rem 0;
+            background-color: #1f2833;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: #0b0c10;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            border-color: #45a29e;
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.1);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-item span {
+            display: block;
+            color: #c5c6c7;
+            font-weight: 500;
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-section {
+            padding: 4rem 0;
+            background-color: #1f2833;
+        }
+
+        .faq-list {
+            max-width: 700px;
+            margin: 2rem auto 0;
+        }
+
+        .faq-item {
+            background: #0b0c10;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: rgba(102, 252, 241, 0.05);
+        }
+
+        .faq-question span:first-child {
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #66fcf1;
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 200px;
+            padding: 0 1.5rem 1.25rem;
+        }
+
+        .faq-answer p {
+            margin: 0;
+            max-width: none;
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #0b0c10 0%, #1f2833 50%, #0b0c10 100%);
+            text-align: center;
+        }
+
+        .cta-section p {
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #66fcf1, #45a29e);
+            color: #0b0c10;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #66fcf1;
+            border: 2px solid #66fcf1;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(102, 252, 241, 0.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <p class="hero-subtitle">AI &bull; Computer Vision &bull; IoT</p>
+            <h1>MuteBox</h1>
+            <p>Le boîtier qui révolutionne votre expérience TV. <br>
+            <span class="highlight">Nous détectons les publicités. Nous coupons le son.</span></p>
+        </div>
+    </header>
+
+    <section class="video-section">
+        <div class="container">
+            <h2>Démonstration du prototype</h2>
+            
+            <div class="video-container" id="videoPlaceholder">
+        <video src="MuteBoxV1Reduced.mp4" controls></video>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2>Comment ça marche ?</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>👁️ Computer Vision</h3>
+                    <p>Nos algorithmes analysent le flux vidéo en temps réel pour identifier les marqueurs visuels spécifiques aux coupures publicitaires.</p>
+                </div>
+                <div class="card">
+                    <h3>🔇 Contrôle IoT</h3>
+                    <p>Le boîtier communique directement avec votre téléviseur via infrarouge ou HDMI-CEC pour couper et réactiver le son automatiquement.</p>
+                </div>
+                <div class="card">
+                    <h3>🧠 Intelligence Artificielle</h3>
+                    <p>Un apprentissage continu permet d'améliorer la précision de la détection et de s'adapter aux nouveaux formats TV.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works-section">
+        <div class="container">
+            <h2>Le processus en 3 étapes</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Analyse</h3>
+                        <p>Nous capturons le flux TV et notre algorithme analyse chaque frame en temps réel.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Détection</h3>
+                        <p>L'IA identifie les patterns publicitaires : logos, transitions, indicateurs visuels caractéristiques.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Action</h3>
+                        <p>Le boîtier envoie instantanément la commande de mute à votre TV via infrarouge ou HDMI-CEC.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-section">
+        <div class="container">
+            <h2>Technologies utilisées</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">🐍</div>
+                    <span>Python</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📷</div>
+                    <span>OpenCV</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🧠</div>
+                    <span>TensorFlow</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🍓</div>
+                    <span>Raspberry Pi</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📡</div>
+                    <span>IR Blaster</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔌</div>
+                    <span>HDMI-CEC</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Questions fréquentes</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Est-ce compatible avec toutes les TV ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>MuteBox est compatible avec la majorité des téléviseurs équipés d'un récepteur infrarouge ou supportant le protocole HDMI-CEC. Cela inclut la plupart des TV des 15 dernières années.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Faut-il une connexion internet ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Non, MuteBox fonctionne de manière totalement autonome et locale. Aucune donnée n'est envoyée sur internet, garantissant votre vie privée.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Comment l'installer ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Il suffit de placer le boîtier face à votre écran TV, de le brancher sur secteur, et de suivre la procédure de calibration initiale qui prend moins de 2 minutes.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Ça marche avec le streaming ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>MuteBox est optimisé pour la télévision traditionnelle (TNT, câble, satellite). Les plateformes de streaming ont des formats publicitaires différents qui sont en cours d'intégration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Intéressé par MuteBox ?</h2>
+            <p>Suivez l'avancement du projet et soyez informé du lancement</p>
+            <div class="cta-buttons">
+                <a href="mailto:benjamin.vanbaelinghem@epitech.eu" class="btn btn-primary">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024-2025 Projet MuteBox. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 1s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            answer.classList.toggle('open');
+            toggle.textContent = answer.classList.contains('open') ? '−' : '+';
+        }
+    </script>
+</body>
+</html>
